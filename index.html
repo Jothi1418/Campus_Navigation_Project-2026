@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Campus Navigation</h1>
+    <p>Find the shortest path inside our campus</p>
+
+    <div class="navigation-box">
+        <label>Starting Location</label>
+        <select id="start">
+            <option>Main Gate</option>
+            <option>Admin Block</option>
+            <option>Library</option>
+            <option>CSE Block</option>
+            <option>Computer Lab</option>
+            <option>Canteen</option>
+        </select>
+
+        <label>Destination</label>
+        <select id="end">
+            <option>Main Gate</option>
+            <option>Admin Block</option>
+            <option>Library</option>
+            <option>Computer Lab</option>
+            <option>CSE Block</option>
+            <option>Canteen</option>
+        </select>
+
+        <button onclick="findPath()">Find Shortest Path</button>
+        <div id="result"></div>
+        <div id="routeDetails">
+    <h3>Route Details</h3>
+    <p id="startLocation">Starting Point: -</p>
+    <p id="endLocation">Destination: -</p>
+    <p id="totalDistance">Total Distance: -</p>
+    <p id="totalLocations">Locations Covered: -</p>
+</div>
+    </div>
+
+    <h2>Campus Map</h2>
+
+    <div class="map-section">
+        <svg id="campusMap" viewBox="0 0 600 380">
+
+            <g class="roads">
+                <line id="edge-main-gate-admin-block" x1="70" y1="180" x2="220" y2="90"/>
+                <line id="edge-main-gate-library" x1="70" y1="180" x2="300" y2="180"/>
+                <line id="edge-admin-block-library" x1="220" y1="90" x2="300" y2="180"/>
+                <line id="edge-admin-block-cse-block" x1="220" y1="90" x2="460" y2="90"/>
+                <line id="edge-library-computer-lab" x1="300" y1="180" x2="460" y2="260"/>
+                <line id="edge-library-canteen" x1="300" y1="180" x2="220" y2="300"/>
+                <line id="edge-cse-block-computer-lab" x1="460" y1="90" x2="460" y2="260"/>
+                <line id="edge-computer-lab-canteen" x1="460" y1="260" x2="220" y2="300"/>
+            </g>
+
+            <g class="places">
+                <g class="place" id="place-main-gate">
+                    <circle cx="70" cy="180" r="17"/>
+                    <text x="70" y="215">Main Gate</text>
+                </g>
+
+                <g class="place" id="place-admin-block">
+                    <circle cx="220" cy="90" r="17"/>
+                    <text x="220" y="60">Admin Block</text>
+                </g>
+
+                <g class="place" id="place-library">
+                    <circle cx="300" cy="180" r="17"/>
+                    <text x="300" y="215">Library</text>
+                </g>
+
+                <g class="place" id="place-cse-block">
+                    <circle cx="460" cy="90" r="17"/>
+                    <text x="460" y="60">CSE Block</text>
+                </g>
+
+                <g class="place" id="place-computer-lab">
+                    <circle cx="460" cy="260" r="17"/>
+                    <text x="460" y="295">Computer Lab</text>
+                </g>
+
+                <g class="place" id="place-canteen">
+                    <circle cx="220" cy="300" r="17"/>
+                    <text x="220" y="335">Canteen</text>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
